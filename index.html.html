@@ -1,0 +1,426 @@
+<!-- 
+    Source Material Analysis:
+    - Topic: Emoji Typing (Game Development Documentation)
+    - Key Themes: Typing Survival, Educational, Data Structures (Hash Sets, Big O), AI-Assisted Dev.
+    - Narrative: From inspiration -> Gameplay mechanics -> Deep technical implementation -> Dev challenges -> Future.
+    - Audience: Developers, Gamers, Educators.
+
+    Narrative Plan:
+    1. Header: Engaging title and summary.
+    2. "The Game": Key stats (1000+ words, Survival mode) - Visual: Stat Cards.
+    3. "Gameplay Loop": How it works - Visual: CSS Flowchart.
+    4. "Technical Core": The CS behind the game.
+        - Vis 1: Line Chart comparing O(1) vs O(N) lookup.
+        - Vis 2: Bar Chart showing optimization from Bucketing (Pre-computation).
+    5. "Development Journey": AI usage.
+        - Vis: Doughnut chart (AI vs Human effort).
+    6. "Future Roadmap": Next steps - Visual: Feature Cards.
+
+    Chart Selection (NO SVG):
+    - O(N) vs O(1): Line Chart (Chart.js) - Best for showing trends/divergence.
+    - Optimization: Bar Chart (Chart.js) - Best for comparing distinct states (Before/After).
+    - AI Usage: Doughnut Chart (Chart.js) - Best for part-to-whole composition.
+    - Gameplay: HTML/CSS Flowchart - Best for process without SVG/Mermaid.
+
+    Palette: "Vibrant & Playful" (Based on 'colour combinations' inspiration)
+    - Primary: #4F46E5 (Indigo - Tech)
+    - Secondary: #EC4899 (Pink - Playful/Emoji)
+    - Accent: #10B981 (Emerald - Success/Correct)
+    - Warning: #F59E0B (Amber - Boss Approaching)
+    - Background: #F3F4F6 (Light Gray - Clean/Professional)
+-->
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Typing: Game Development Infographic</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Prompt for Thai support -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #F8FAFC; /* Slate 50 */
+            color: #1E293B; /* Slate 800 */
+        }
+
+        /* Chart Container Rules - MANDATORY */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constrain width for readability */
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px; /* Base height */
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Custom Flowchart Styling (No SVG) */
+        .flow-step {
+            @apply bg-white p-4 rounded-lg shadow-md border-l-4 border-indigo-500 relative;
+        }
+        .flow-arrow {
+            @apply flex justify-center py-2 text-gray-400 font-bold text-xl;
+        }
+        
+        /* Card Hover Effects */
+        .info-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-indigo-600 to-pink-500 text-white py-12 px-4 shadow-lg">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Emoji Typing 🎮</h1>
+            <p class="text-xl md:text-2xl font-light opacity-90">ฝึกพิมพ์ดีดแบบ Survival ผสานวิทยาการคอมพิวเตอร์</p>
+            <div class="mt-6 flex flex-wrap justify-center gap-4 text-sm font-semibold">
+                <span class="bg-white/20 px-4 py-1 rounded-full backdrop-blur-sm">Typing Survival</span>
+                <span class="bg-white/20 px-4 py-1 rounded-full backdrop-blur-sm">Data Structures</span>
+                <span class="bg-white/20 px-4 py-1 rounded-full backdrop-blur-sm">Algorithm Optimization</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+
+        <!-- SECTION 1: Inspiration & Overview (Span Full Width) -->
+        <section class="col-span-1 md:col-span-12 mb-8">
+            <div class="bg-white rounded-2xl shadow-sm p-8 border border-gray-100">
+                <h2 class="text-3xl font-bold text-indigo-800 mb-4 border-b-2 border-pink-500 inline-block pb-1">1. จุดกำเนิด (Inspiration)</h2>
+                <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                    จากการฝึกพิมพ์สัมผัสเพื่อเขียนโค้ดให้ไวขึ้น สู่การสร้างเกมที่แก้ปัญหาความน่าเบื่อของโปรแกรมฝึกพิมพ์เดิมๆ 
+                    <strong>"Emoji Typing"</strong> ใช้ภาพ Emoji สื่อความหมาย และแสดงคำแปลภาษาไทยเพื่อกระตุ้นการเรียนรู้คำศัพท์กว่า 1,000+ คำ
+                    พร้อมความกดดันในรูปแบบ Survival
+                </p>
+                
+                <!-- Key Metrics Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="info-card bg-indigo-50 p-6 rounded-xl text-center">
+                        <div class="text-5xl font-bold text-indigo-600 mb-2">1000+</div>
+                        <div class="text-gray-600 font-medium">คำศัพท์ในคลัง (Vocabulary)</div>
+                    </div>
+                    <div class="info-card bg-pink-50 p-6 rounded-xl text-center">
+                        <div class="text-5xl font-bold text-pink-500 mb-2">O(1)</div>
+                        <div class="text-gray-600 font-medium">ประสิทธิภาพการค้นหา (Performance)</div>
+                    </div>
+                    <div class="info-card bg-emerald-50 p-6 rounded-xl text-center">
+                        <div class="text-5xl font-bold text-emerald-500 mb-2">90%</div>
+                        <div class="text-gray-600 font-medium">พัฒนาโดย AI (AI-Assisted)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Gameplay Mechanics (Flowchart) -->
+        <section class="col-span-1 md:col-span-12 lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 h-full">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <span class="bg-pink-100 text-pink-600 p-2 rounded-lg mr-3">🕹️</span>
+                    ระบบการเล่น (Gameplay Loop)
+                </h2>
+                <p class="text-gray-600 mb-6 text-sm">
+                    ผู้เล่นต้องพิมพ์ให้ทันและถูกต้องเพื่อเอาตัวรอด กลไกของเกมถูกออกแบบให้วนลูป (Loop) อย่างรวดเร็ว
+                    โดยมี "บอส" เป็นตัวกดดัน
+                </p>
+
+                <!-- HTML Flowchart -->
+                <div class="flex flex-col space-y-2">
+                    <div class="flow-step border-indigo-500">
+                        <h4 class="font-bold text-indigo-700">1. Enemy Spawn</h4>
+                        <p class="text-xs text-gray-500">สุ่มคำศัพท์จากถังข้อมูล (Buckets)</p>
+                    </div>
+                    <div class="flow-arrow">⬇️</div>
+                    <div class="flow-step border-blue-500">
+                        <h4 class="font-bold text-blue-700">2. Player Typing</h4>
+                        <p class="text-xs text-gray-500">พิมพ์แบบไม่มองแป้น (Touch Typing)</p>
+                    </div>
+                    <div class="flow-arrow">⬇️</div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-emerald-50 p-3 rounded-lg border border-emerald-200 text-center">
+                            <span class="block text-emerald-700 font-bold mb-1">พิมพ์ถูก ✅</span>
+                            <span class="text-xs text-gray-600">โจมตี / เก็บคำเข้า Dictionary</span>
+                        </div>
+                        <div class="bg-red-50 p-3 rounded-lg border border-red-200 text-center">
+                            <span class="block text-red-700 font-bold mb-1">พิมพ์ผิด ❌</span>
+                            <span class="text-xs text-gray-600">บอสขยับใกล้ขึ้น (Punishment)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Technical Deep Dive (Charts) -->
+        <section class="col-span-1 md:col-span-12 lg:col-span-7 space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <span class="bg-indigo-100 text-indigo-600 p-2 rounded-lg mr-3">⚙️</span>
+                    เบื้องหลังความเร็ว: Data Structures
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Chart 1: Big O Comparison -->
+                    <div>
+                        <h3 class="font-semibold text-gray-700 mb-2">Hash Set vs Array Search</h3>
+                        <p class="text-xs text-gray-500 mb-4 h-12">
+                            เปรียบเทียบความเร็วในการตรวจสอบคำซ้ำ เมื่อจำนวนคำใน Dictionary เพิ่มขึ้น 
+                            Hash Table ($O(1)$) คงที่เสมอ ในขณะที่ Array ($O(N)$) ช้าลง
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="bigOChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Optimization Impact -->
+                    <div>
+                        <h3 class="font-semibold text-gray-700 mb-2">Pre-computation Effect</h3>
+                        <p class="text-xs text-gray-500 mb-4 h-12">
+                            ลดภาระ CPU ด้วยการจัดกลุ่มคำ (Bucketing) ตั้งแต่เริ่มเกม 
+                            แทนการวนลูป Filter ใหม่ทุกครั้งที่เสกศัตรู
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="optimizationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Development Stats & AI -->
+        <section class="col-span-1 md:col-span-6">
+            <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 h-full">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">🤖 AI-Driven Development</h2>
+                <p class="text-gray-600 text-sm mb-4">
+                    โปรเจกต์นี้ขับเคลื่อนด้วย Generative AI ถึง 90% แต่ยังต้องอาศัยมนุษย์ในการควบคุม Logic และแก้บั๊กที่ซับซ้อน
+                </p>
+                <div class="chart-container" style="max-height: 250px;">
+                    <canvas id="devEffortChart"></canvas>
+                </div>
+                <div class="mt-4 bg-gray-50 p-4 rounded-lg text-sm">
+                    <strong class="text-gray-700">บทเรียนสำคัญ:</strong>
+                    <ul class="list-disc pl-5 text-gray-600 mt-2 space-y-1">
+                        <li>AI เขียน Code ได้เร็ว แต่ Logic ต้องแม่นยำจากผู้สั่ง</li>
+                        <li>การแก้บั๊กต้องทำเป็นรอบ (Iterate) 2-3 ครั้ง</li>
+                        <li>การ Prompt ที่ดีคือการให้ Context ที่ชัดเจน</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Future Roadmap -->
+        <section class="col-span-1 md:col-span-6">
+            <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 h-full flex flex-col">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">🚀 แผนพัฒนาต่อยอด (Roadmap)</h2>
+                <p class="text-gray-600 text-sm mb-6">
+                    แนวทางในการขยายสเกลเกมเพื่อรองรับผู้เล่นที่หลากหลายขึ้น
+                </p>
+                
+                <div class="space-y-4 flex-grow">
+                    <!-- Roadmap Item 1 -->
+                    <div class="flex items-start">
+                        <div class="bg-indigo-100 p-2 rounded-full mr-4 text-indigo-600">⚔️</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Multiplayer Mode</h4>
+                            <p class="text-sm text-gray-600">ระบบแข่งขันพิมพ์เร็วแบบ Real-time</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Roadmap Item 2 -->
+                    <div class="flex items-start">
+                        <div class="bg-pink-100 p-2 rounded-full mr-4 text-pink-600">🌍</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Multi-Language</h4>
+                            <p class="text-sm text-gray-600">เพิ่มภาษาอื่นๆ นอกจากไทย/อังกฤษ</p>
+                        </div>
+                    </div>
+
+                    <!-- Roadmap Item 3 -->
+                    <div class="flex items-start">
+                        <div class="bg-amber-100 p-2 rounded-full mr-4 text-amber-600">📱</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Mobile Support</h4>
+                            <p class="text-sm text-gray-600">ปรับ UI สำหรับหน้าจอสัมผัส</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="col-span-1 md:col-span-12 text-center text-gray-400 text-sm mt-8 pb-8">
+            <p>© 2024 Emoji Typing Game Project Summary</p>
+        </footer>
+
+    </main>
+
+    <!-- Chart Configuration Script -->
+    <script>
+        // --- UTILITY: Label Wrapping (16-char logic) ---
+        function wrapLabel(label) {
+            if (typeof label !== 'string') return label;
+            if (label.length <= 16) return label;
+            
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= 16) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- COMMON: Tooltip Configuration ---
+        const commonTooltipOptions = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Big O Complexity (Line Chart) ---
+        const ctxBigO = document.getElementById('bigOChart').getContext('2d');
+        new Chart(ctxBigO, {
+            type: 'line',
+            data: {
+                labels: ['10 คำ', '100 คำ', '1,000 คำ', '10,000 คำ'].map(wrapLabel),
+                datasets: [
+                    {
+                        label: 'Hash Set Lookup (O(1))',
+                        data: [1, 1, 1, 1],
+                        borderColor: '#10B981', // Emerald
+                        backgroundColor: '#10B981',
+                        borderWidth: 3,
+                        tension: 0,
+                        pointRadius: 4
+                    },
+                    {
+                        label: 'Array Search (O(N))',
+                        data: [1, 10, 50, 100], // Simulated linear growth
+                        borderColor: '#EF4444', // Red
+                        backgroundColor: '#EF4444',
+                        borderWidth: 3,
+                        borderDash: [5, 5],
+                        tension: 0.4,
+                        pointRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: commonTooltipOptions,
+                    title: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Time / Operations' },
+                        grid: { color: '#E2E8F0' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 2: Optimization Impact (Bar Chart) ---
+        const ctxOpt = document.getElementById('optimizationChart').getContext('2d');
+        new Chart(ctxOpt, {
+            type: 'bar',
+            data: {
+                labels: ['Normal Filter (.filter)', 'Pre-Computed Grouping'].map(wrapLabel),
+                datasets: [{
+                    label: 'CPU Load (Simulated)',
+                    data: [85, 10],
+                    backgroundColor: [
+                        '#F59E0B', // Amber (High load)
+                        '#4F46E5'  // Indigo (Optimized)
+                    ],
+                    borderRadius: 6,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y', // Horizontal Bar
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipOptions
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: { display: true, text: '% System Resource Usage' }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 3: Development Effort (Doughnut Chart) ---
+        const ctxDev = document.getElementById('devEffortChart').getContext('2d');
+        new Chart(ctxDev, {
+            type: 'doughnut',
+            data: {
+                labels: ['AI Generation (Draft/Code)', 'Human Logic & Debugging'].map(wrapLabel),
+                datasets: [{
+                    data: [90, 10],
+                    backgroundColor: [
+                        '#EC4899', // Pink
+                        '#6366F1'  // Indigo
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right' },
+                    tooltip: commonTooltipOptions
+                },
+                cutout: '70%'
+            }
+        });
+
+    </script>
+</body>
+</html>
